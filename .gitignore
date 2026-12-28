@@ -1,0 +1,6 @@
+# Kopie pamięci myszki zawierają ustawienia konkretnej osoby
+kopia-myszki-*.json
+__pycache__/
+*.swp
+*~
+.DS_Store

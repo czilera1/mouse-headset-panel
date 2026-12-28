@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sigma – myszka i słuchawki</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<h1>Myszka i słuchawki</h1>
+<p id="nohid" class="msg bad" hidden>Ta przeglądarka nie ma dostępu do urządzeń USB. Otwórz stronę w Chrome, Brave, Edge albo innej przeglądarce opartej na Chromium.</p>
+<div class="cols">
+<section aria-labelledby="mh">
+  <div class="head"><h2 id="mh">Myszka Logitech</h2><span class="ctl"><button id="madd" hidden>Inna myszka</button><button id="mcon" class="main">Połącz myszkę</button></span></div>
+  <p id="mmsg" class="msg" role="status"></p>
+  <div class="row" id="mlist" hidden><label for="mdev">Myszka</label><select id="mdev"></select></div>
+  <div id="mbody" hidden>
+    <dl class="stats" id="mstats"></dl>
+    <div class="row" id="mhost" hidden><span>Myszką steruje inny program<small>Zapisane tu ustawienia nie działają, dopóki tego nie zmienisz.</small></span><button id="monb">Używaj pamięci myszki</button></div>
+    <div id="mlive" hidden>
+      <p id="mlnote" class="off"></p>
+      <div class="row" id="mldr"><label for="mldpi">DPI<small id="mlrange"></small></label><input type="number" id="mldpi"></div>
+      <div class="row" id="mlrr"><label for="mlrate">Częstotliwość odświeżania</label><select id="mlrate"></select></div>
+    </div>
+    <div id="mmem">
+    <h3>Profil</h3>
+    <div class="row"><label for="mprof">Edytowany profil</label><span class="ctl"><select id="mprof"></select><button id="muse">Włącz ten profil</button></span></div>
+    <h3>DPI</h3>
+    <div id="mstages"></div>
+    <div class="row" id="mlodr"><label for="mlod">Wysokość odrywania<small>Jak wysoko nad podkładką myszka przestaje śledzić ruch</small></label><select id="mlod"><option value="1">Niska</option><option value="2">Średnia</option><option value="3">Wysoka</option></select></div>
+    <h3>Częstotliwość odświeżania</h3>
+    <div class="row"><label for="mrw"><span id="mrwl">Bezprzewodowo</span><small id="mrwn">Wyższa szybciej zużywa baterię</small></label><select id="mrw"></select></div>
+    <div class="row" id="mrcr"><label for="mrc">Po kablu</label><select id="mrc"></select></div>
+    <h3>Przyciski</h3>
+    <div id="mbtns"></div>
+    <div id="mpow"><h3>Oszczędzanie baterii</h3>
+    <div class="row"><label for="mps">Tryb oszczędny po</label><select id="mps"></select></div>
+    <div class="row"><label for="mpo">Uśpienie po</label><select id="mpo"></select></div></div>
+    <h3>Kopia zapasowa</h3>
+    <div class="row"><span>Cała pamięć myszki<small>Przed pierwszym zapisem kopia pobiera się sama</small></span><span class="ctl"><button id="mbak">Pobierz kopię</button><button id="mres">Przywróć z pliku</button><input id="mfile" type="file" accept=".json,application/json" hidden></span></div>
+    <div class="save"><button id="msave" class="main" disabled>Zapisz w myszce</button><button id="mundo" disabled>Cofnij zmiany</button><span id="mdirty" class="mut"></span></div>
+    </div>
+  </div>
+</section>
+<section aria-labelledby="hh">
+  <div class="head"><h2 id="hh">Słuchawki HyperX</h2><button id="hcon" class="main">Połącz słuchawki</button></div>
+  <p id="hmsg" class="msg" role="status"></p>
+  <div id="hbody" hidden>
+    <dl class="stats" id="hstats"></dl>
+    <p id="hexp" class="off" hidden>Tego modelu nie sprawdzaliśmy na prawdziwym sprzęcie. Jeśli coś pokazuje się źle, zgłoś to i dołącz surowe dane z dołu strony.</p>
+    <div id="hset">
+    <h3>Ustawienia</h3>
+    <p class="mut" style="margin:0 0 8px">Zmiany działają od razu.</p>
+    <div class="row" data-k="mute"><label for="hmute">Wycisz mikrofon</label><input type="checkbox" id="hmute" disabled></div>
+    <div class="row" data-k="st"><label for="hst">Słyszę własny głos<small id="hstn">Odsłuch mikrofonu w słuchawkach</small></label><input type="checkbox" id="hst" disabled></div>
+    <div class="row" data-k="vol"><span id="hvl">Głośność własnego głosu</span><span class="ctl"><button id="hvm" aria-label="Ciszej własny głos" disabled>−</button><output id="hv" aria-labelledby="hvl">?</output><button id="hvp" aria-label="Głośniej własny głos" disabled>+</button></span></div>
+    <div class="row" data-k="off"><label for="hoff">Wyłącz po bezczynności</label><select id="hoff" disabled></select></div>
+    <div class="row" data-k="sil"><label for="hsil">Wycisz dźwięk w słuchawkach</label><input type="checkbox" id="hsil" disabled></div>
+    <div class="row" data-k="voice"><label for="hvoice">Komunikaty głosowe</label><input type="checkbox" id="hvoice" disabled></div>
+    <div class="row" data-k="gate"><label for="hgate">Bramka szumów mikrofonu</label><input type="checkbox" id="hgate" disabled></div>
+    </div>
+    <p style="margin:16px 0 0"><button id="href">Odczytaj ponownie</button></p>
+    <details><summary>Surowe dane ze słuchawek</summary><pre id="hlog"></pre></details>
+  </div>
+</section>
+</div>
+<footer>Projekt nieoficjalny, niezwiązany z Logitech ani HyperX. Strona nie wysyła niczego do internetu.</footer>
+</main>
+<script src="js/common.js"></script>
+<script src="js/hidpp.js"></script>
+<script src="js/hyperx.js"></script>
+<script src="js/mouse.js"></script>
+<script src="js/headset.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
