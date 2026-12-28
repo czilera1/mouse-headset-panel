@@ -17,3 +17,5 @@ else{
   },60000);
   addEventListener('beforeunload',e=>{if(dirty())e.preventDefault()});
 }
+$('permcopy').onclick=async()=>{await navigator.clipboard.writeText($('permcmd').textContent);$('permcopy').textContent='Skopiowano'};
+if('serviceWorker'in navigator&&window===top&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});

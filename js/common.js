@@ -11,7 +11,11 @@ function stats(id,list){$(id).replaceChildren(...list.map(([a,b])=>el('div',{},e
 function pick(sel,opts,val,unit=''){
   const o=[...new Set([...opts,val])].sort((a,b)=>a-b);
   sel.replaceChildren(...o.map(v=>el('option',{value:v,textContent:typeof unit==='function'?unit(v):v+unit})));sel.value=val}
-const openErr=e=>/open the device/i.test(e.message)?'Brak dostępu do urządzenia. Na Linuksie uruchom install.sh (dodaje regułę udev), podłącz odbiornik ponownie i spróbuj jeszcze raz.':e.message;
+/* Brak dostępu: na Linuksie brakuje reguły udev, na innych systemach zwykle blokuje inny program. */
+function openErr(e){
+  if(!/open the device/i.test(e.message))return e.message;
+  if(/Linux/.test(navigator.userAgent)&&!/Android/.test(navigator.userAgent)){$('perm').hidden=false;return'Brak dostępu do urządzenia. Zobacz instrukcję na górze strony.'}
+  return'Nie udało się otworzyć urządzenia. Zamknij G HUB, NGENUITY i inne karty z tym panelem, a potem spróbuj ponownie.'}
 
 /* Raporty HID opisane przez samo urządzenie */
 const findReport=(d,kind,id)=>{for(const c of d.collections||[])for(const r of c[kind]||[])if(r.reportId===id)return r};

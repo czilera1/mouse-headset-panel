@@ -1,9 +1,24 @@
-# sigma-panel
+# Panel Logitech i HyperX
 
 **Lekki panel do myszek Logitech i słuchawek HyperX, działający w przeglądarce.**
 Wykrywa podłączony model i od razu pokazuje jego ustawienia, bez G HUB i NGENUITY.
 
 *[English](#english)*
+
+## Uruchomienie
+
+**Bez instalacji: [otwórz panel](https://czilera1.github.io/logitech-hyperx-panel/)** w Chrome, Edge, Brave lub Vivaldi, kliknij „Połącz” i wybierz urządzenie. Następnym razem połączy się samo. Ikona instalacji w pasku adresu dodaje panel jako osobną aplikację, która działa też bez internetu.
+
+| System | Co zrobić |
+|---|---|
+| **Windows, macOS**\* | Otwórz panel z linku. Przed użyciem zamknij G HUB i NGENUITY. |
+| **Linux** | Uruchom jednorazowo komendę poniżej. Dodaje skrót i dostęp do urządzeń USB. |
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/czilera1/logitech-hyperx-panel/main/install.sh | sh
+```
+
+Usuwanie na Linuksie: `sh ~/.local/share/logitech-hyperx-panel/uninstall.sh`
 
 ## Funkcje
 
@@ -37,21 +52,9 @@ Panel łączy się z urządzeniami przez **WebHID**, czyli wbudowaną w przeglą
 
 \* wsparcie eksperymentalne. Zakres funkcji zależy od modelu.
 
-## Instalacja (Linux)
-
-Wymagany jest Python 3 i przeglądarka oparta na Chromium (Chrome, Brave, Edge, Vivaldi).
-
-```bash
-git clone https://github.com/czilera1/sigma-panel.git
-cd sigma-panel
-./install.sh
-```
-
-Uruchom **sigma** z menu programów, kliknij „Połącz” i wybierz urządzenie. Następnym razem połączy się samo. Panel usuwa `./uninstall.sh`.
-
 ## English
 
-**A lightweight browser-based control panel for Logitech mice and HyperX headsets.** It detects the connected model over WebHID and shows only the settings it supports: DPI, polling rate, button mapping, onboard profiles with backup, battery level, mic mute, sidetone and auto power-off. It runs locally and sends nothing to the internet. The interface is in Polish. To install on Linux, run `./install.sh`.
+**A lightweight browser-based control panel for Logitech mice and HyperX headsets.** It detects the connected model over WebHID and shows only the settings it supports: DPI, polling rate, button mapping, onboard profiles with backup, battery level, mic mute, sidetone and auto power-off. It runs locally and sends nothing to the internet. The interface is in Polish. [Open the panel](https://czilera1.github.io/logitech-hyperx-panel/) in a Chromium-based browser; on Linux, run the command above once to allow USB access.
 
 ---
 
