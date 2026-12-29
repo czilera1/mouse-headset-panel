@@ -49,10 +49,11 @@ if [ -f "$BIN/sigma" ] && grep -q sigma-panel "$BIN/sigma"; then
   rmdir "$DATA/sigma/css" "$DATA/sigma/js" "$DATA/sigma" 2>/dev/null || true
 fi
 
-mkdir -p "$DIR/css" "$DIR/js" "$BIN" "$DATA/applications"
+mkdir -p "$DIR/css" "$DIR/js/mice" "$BIN" "$DATA/applications"
 cp "$SRC/index.html" "$SRC/icon.svg" "$SRC/manifest.webmanifest" "$SRC/sw.js" "$SRC/uninstall.sh" "$DIR/"
 cp "$SRC"/css/*.css "$DIR/css/"
 cp "$SRC"/js/*.js "$DIR/js/"
+cp "$SRC"/js/mice/*.js "$DIR/js/mice/"
 
 cat > "$BIN/$APPID" <<'LAUNCHER'
 #!/bin/sh

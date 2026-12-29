@@ -113,14 +113,3 @@ test('Cloud III przewodowe: raport typu feature',()=>{const d=simHeadset(0x03f0,
 test('wyłączone słuchawki blokują pola',()=>{const st={...base(),link:0};return app([simHeadset(0x03f0,0x05b7,'x',[[0x66,61]],fw66(st))],async({g})=>{await until(()=>/wyłączone/.test(g('hmsg').textContent),'komunikat');ok(g('hmute').disabled,'pole')})});
 test('nieznane urządzenie HP: podaje numer do zgłoszenia',()=>app([],async({g})=>{HID.devices=[new SimDevice(0x03f0,0x9999,'Drukarka',[[1,8]])];g('hcon').click();await until(()=>/03f0:9999/.test(g('hmsg').textContent),'komunikat')}));
 
-/* Bez parametru strona dzieli testy na 4 części i puszcza je równocześnie w ramkach; ?part=1/4 uruchamia jedną. */
-const show=(rows)=>{for(const[n,m]of rows)$('out').append(el('li',{textContent:(m?'BŁĄD ':'OK ')+n+(m?': '+m:''),className:m?'bad':''}))};
-(async()=>{
-  const part=new URLSearchParams(location.search).get('part')?.split('/').map(Number);
-  if(part){const rows=[];for(const[i,[n,f]]of T.entries()){if(i%part[1]!==part[0]-1)continue;let m='';try{await f()}catch(x){m=x.message||String(x)}rows.push([n,m])}
-    show(rows);parent.postMessage({rows},location.origin);return}
-  const all=[],N=4;await new Promise(done=>{let left=N;
-    addEventListener('message',e=>{if(e.origin!==location.origin||!e.data.rows)return;show(e.data.rows);all.push(...e.data.rows);if(!--left)done()});
-    for(let i=1;i<=N;i++)document.body.append(el('iframe',{src:'?part='+i+'/'+N,style:'width:1100px;height:800px;position:absolute;opacity:.01;pointer-events:none'}))});
-  const bad=all.filter(r=>r[1]).length;$('sum').textContent=(T.length-bad)+' z '+T.length+' testów przeszło'+(all.length===T.length?'':' (część się nie wykonała)');
-  document.title=(bad||all.length!==T.length?'BŁĘDY ':'OK ')+$('sum').textContent;window.DONE=true})();

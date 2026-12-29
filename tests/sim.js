@@ -5,14 +5,24 @@ class SimHid extends EventTarget{
   async getDevices(){return this.granted}
   async requestDevice(){return this.devices}
 }
+/* Raporty, których Chromium nie daje stronie: wejście i wyjście zwykłej myszki oraz klawiatury, cała strona 7 i FIDO. Raporty feature myszki są dostępne. */
+const simBlocked=(c,kind)=>{const p=c.usagePage,u=c.usage;return p===7||p===0xf1d0||p===1&&([1,2,6,7].includes(u)?kind!=='featureReports':u>=0x80&&u<=0x8f||u>=0xa0&&u<=0xb7)};
+/* reports i feature to listy [numer, długość]. Opcjonalnie more:[{usagePage,usage,out,input,feature}] dodaje kolejne kolekcje, a usagePage i usage opisują pierwszą. */
 class SimDevice extends EventTarget{
-  constructor(vendorId,productId,productName,reports,feature=[]){super();Object.assign(this,{vendorId,productId,productName,opened:false,sent:[]});
+  constructor(vendorId,productId,productName,reports,feature=[],{usagePage,usage,more=[]}={}){super();Object.assign(this,{vendorId,productId,productName,opened:false,sent:[]});
     const mk=a=>a.map(([reportId,n])=>({reportId,items:[{reportSize:8,reportCount:n}]}));
-    this.collections=[{outputReports:mk(reports),inputReports:mk(reports),featureReports:mk(feature)}]}
+    const col=(c,out,input,feature)=>{const r={...c,outputReports:mk(out),inputReports:mk(input),featureReports:mk(feature)};for(const k of['outputReports','inputReports','featureReports'])if(simBlocked(c,k))r[k]=[];return r};
+    this.collections=[col(usagePage===undefined?{}:{usagePage,usage},reports,reports,feature),...more.map(m=>col({usagePage:m.usagePage,usage:m.usage},m.out||[],m.input||m.out||[],m.feature||[]))]}
   async open(){this.opened=true}
+  async close(){this.opened=false}
+  /* Te same odmowy co w Chromium: brak raportów danego rodzaju, zły numer, za długie dane. */
+  check(kind,id,len,what){const all=this.collections.flatMap(c=>c[kind]),any=this.collections.flatMap(c=>[...c.outputReports,...c.inputReports,...c.featureReports]);
+    if(!all.length||any.some(r=>r.reportId)!==!!id||!all.some(r=>r.reportId===id)||len>Math.max(...all.map(r=>reportLen(this,kind,r.reportId,0))))throw new Error('Failed to '+what+'.')}
   emit(id,bytes){const e=new Event('inputreport');e.reportId=id;e.data=new DataView(Uint8Array.from(bytes).buffer);setTimeout(()=>this.dispatchEvent(e),0)}
-  async sendReport(id,data){const b=new Uint8Array(data.buffer?data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength):data);this.sent.push([id,b]);this.handle?.(id,b)}
-  async sendFeatureReport(id,data){this.sent.push([id,new Uint8Array(data)])}
+  async sendReport(id,data){const b=new Uint8Array(data.buffer?data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength):data);this.check('outputReports',id,b.length,'write the report');this.sent.push([id,b]);this.handle?.(id,b)}
+  /* featureIn(id,bajty) dostaje zapis, featureOut(id) zwraca bajty odpowiedzi bez numeru raportu. Numer (tylko niezerowy) dokłada symulator, jak Chromium. */
+  async sendFeatureReport(id,data){const b=new Uint8Array(data);this.check('featureReports',id,b.length,'write the feature report');this.sent.push([id,b]);this.featureIn?.(id,b)}
+  async receiveFeatureReport(id){this.check('featureReports',id,0,'receive the feature report');const b=this.featureOut?.(id);if(!b)throw new Error('Failed to receive the feature report.');return new DataView(Uint8Array.from(id?[id,...b]:b).buffer)}
 }
 
 const simCrc=b=>{let c=0xffff;for(const x of b){c^=x<<8;for(let i=0;i<8;i++)c=c&0x8000?((c<<1)^0x1021)&0xffff:(c<<1)&0xffff}return[c>>8,c&255]};

@@ -15,7 +15,7 @@ function pick(sel,opts,val,unit=''){
 function openErr(e){
   if(!/open the device/i.test(e.message))return e.message;
   if(/Linux/.test(navigator.userAgent)&&!/Android/.test(navigator.userAgent)){$('perm').hidden=false;return'Brak dostępu do urządzenia. Zobacz instrukcję na górze strony.'}
-  return'Nie udało się otworzyć urządzenia. Zamknij G HUB, NGENUITY i inne karty z tym panelem, a potem spróbuj ponownie.'}
+  return'Nie udało się otworzyć urządzenia. Zamknij program producenta (np. G HUB, NGENUITY, Synapse, Armoury Crate) i inne karty z tym panelem, a potem spróbuj ponownie.'}
 
 /* Raporty HID opisane przez samo urządzenie */
 const findReport=(d,kind,id)=>{for(const c of d.collections||[])for(const r of c[kind]||[])if(r.reportId===id)return r};

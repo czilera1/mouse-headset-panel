@@ -19,9 +19,10 @@ done
 # Tylko pliki panelu. Folder znika, jeśli nic innego w nim nie ma.
 rm -f "$DIR/index.html" "$DIR/icon.svg" "$DIR/manifest.webmanifest" "$DIR/sw.js"
 for f in "$SRC"/css/*.css; do rm -f "$DIR/css/${f##*/}"; done
+for f in "$SRC"/js/mice/*.js; do rm -f "$DIR/js/mice/${f##*/}"; done
 for f in "$SRC"/js/*.js; do rm -f "$DIR/js/${f##*/}"; done
 rm -f "$DIR/uninstall.sh"
-rmdir "$DIR/css" "$DIR/js" "$DIR" 2>/dev/null || true
+rmdir "$DIR/css" "$DIR/js/mice" "$DIR/js" "$DIR" 2>/dev/null || true
 [ ! -d "$DIR" ] || echo "Zostawiam $DIR, bo są w nim inne pliki."
 
 if [ -f "$RULE" ]; then

@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Panel Logitech i HyperX</title>
-<meta name="description" content="Ustawienia myszek Logitech i słuchawek HyperX w przeglądarce">
+<meta name="description" content="Ustawienia myszek różnych marek i słuchawek HyperX w przeglądarce">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <main>
-<h1>Panel Logitech i HyperX</h1>
+<h1>Panel myszek i słuchawek</h1>
 <p id="nohid" class="msg bad" hidden>Ta przeglądarka nie ma dostępu do urządzeń USB. Otwórz stronę w Chrome, Brave, Edge albo innej przeglądarce opartej na Chromium.</p>
 <div id="perm" class="msg" role="alert" hidden><p style="margin:0 0 8px">Linux blokuje dostęp do urządzenia. Wklej to raz do terminala, a potem podłącz odbiornik ponownie:</p>
 <pre id="permcmd">curl -fsSL https://raw.githubusercontent.com/czilera1/logitech-hyperx-panel/main/udev/70-logitech-hyperx-panel.rules | sudo tee /etc/udev/rules.d/70-logitech-hyperx-panel.rules &amp;&amp; sudo udevadm control --reload &amp;&amp; sudo udevadm trigger --subsystem-match=hidraw</pre>
 <button id="permcopy">Kopiuj komendę</button></div>
 <div class="cols">
 <section aria-labelledby="mh">
-  <div class="head"><h2 id="mh">Myszka Logitech</h2><span class="ctl"><button id="madd" hidden>Inna myszka</button><button id="mcon" class="main">Połącz myszkę</button></span></div>
+  <div class="head"><h2 id="mh">Myszka</h2><span class="ctl"><button id="madd" hidden>Inna myszka</button><button id="mcon" class="main">Połącz myszkę</button></span></div>
   <p id="mmsg" class="msg" role="status"></p>
   <div class="row" id="mlist" hidden><label for="mdev">Myszka</label><select id="mdev"></select></div>
   <div id="mbody" hidden>
@@ -47,6 +47,10 @@
     <div class="row"><span>Cała pamięć myszki<small>Przed pierwszym zapisem kopia pobiera się sama</small></span><span class="ctl"><button id="mbak">Pobierz kopię</button><button id="mres">Przywróć z pliku</button><input id="mfile" type="file" accept=".json,application/json" hidden></span></div>
     <div class="save"><button id="msave" class="main" disabled>Zapisz w myszce</button><button id="mundo" disabled>Cofnij zmiany</button><span id="mdirty" class="mut"></span></div>
     </div>
+    <div id="mgen" hidden>
+      <div id="gform"></div>
+      <div class="save" id="gbar"><button id="gsave" class="main" disabled>Zapisz w myszce</button><button id="gundo" disabled>Cofnij zmiany</button><span id="gdirty" class="mut"></span></div>
+    </div>
   </div>
 </section>
 <section aria-labelledby="hh">
@@ -71,12 +75,23 @@
   </div>
 </section>
 </div>
-<footer>Projekt nieoficjalny, niezwiązany z Logitech ani HyperX. Strona nie wysyła niczego do internetu.</footer>
+<footer>Projekt nieoficjalny, niezwiązany z producentami sprzętu. Strona nie wysyła niczego do internetu.</footer>
 </main>
 <script src="js/common.js"></script>
 <script src="js/hidpp.js"></script>
 <script src="js/hyperx.js"></script>
+<script src="js/keys.js"></script>
 <script src="js/mouse.js"></script>
+<script src="js/mice/core.js"></script>
+<script src="js/mice/steelseries.js"></script>
+<script src="js/mice/asus.js"></script>
+<script src="js/mice/roccat.js"></script>
+<script src="js/mice/razer.js"></script>
+<script src="js/mice/sinowealth.js"></script>
+<script src="js/mice/compx.js"></script>
+<script src="js/mice/corsair-hyperx.js"></script>
+<script src="js/mice/other.js"></script>
+<script src="js/mouse-generic.js"></script>
 <script src="js/headset.js"></script>
 <script src="js/app.js"></script>
 </body>

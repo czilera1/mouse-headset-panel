@@ -18,14 +18,16 @@ function hdraw(){
 
 async function hconnect(dev){
   if(!dev){
-    const l=await navigator.hid.requestDevice({filters:[HP,KINGSTON].map(vendorId=>({vendorId}))});if(!l.length)return;
+    const l=await navigator.hid.requestDevice({filters:[HP,KINGSTON].map(vendorId=>({vendorId})),exclusionFilters:MICE.flatMap(D=>Object.keys(D.models)).map(k=>k.split(':').map(x=>parseInt(x,16))).filter(([v])=>v===HP||v===KINGSTON).map(([vendorId,productId])=>({vendorId,productId}))});if(!l.length)return;
     dev=l.find(d=>familyOf(d)&&speaks(d,familyOf(d)));
     if(!dev)throw new Error('Nie obsługuję jeszcze tego urządzenia: '+l[0].productName+' ('+hex4(l[0].vendorId)+':'+hex4(l[0].productId)+'). Zgłoś ten numer na GitHubie.')}
   if(!dev.opened)await dev.open();
-  H?.close();H=new Headset(dev,hdraw,hlog);const h=H;
+  $('perm').hidden=true;H?.close();H=new Headset(dev,hdraw,hlog);const h=H;
   $('hh').textContent=h.F.name;$('hbody').hidden=false;$('hcon').hidden=true;$('href').hidden=!Object.keys(h.F.get).length;hdraw();
   await h.readAll();await wait(700);
-  if(H===h&&!h.seen&&Object.keys(h.F.get).length)say('hmsg','Odbiornik jest połączony, ale słuchawki nie odpowiadają. Włącz je i kliknij „Odczytaj ponownie”.','bad')}
+  if(H===h&&!h.seen&&Object.keys(h.F.get).length)say('hmsg','Odbiornik jest połączony, ale słuchawki nie odpowiadają. Włącz je i kliknij „Odczytaj ponownie”.','bad');
+  /* Znany błąd odbiornika: na Linuksie odpowiada tylko na pytanie o połączenie (HyperHeadset, zgłoszenie 36). */
+  else if(H===h&&h.F===FAMILIES.c3s&&h.s.link&&h.s.bat===undefined&&/Linux/.test(navigator.userAgent))say('hmsg','Odbiornik Cloud III S nie przekazuje danych na Linuksie. Pomaga jądro 7.1.9 lub nowsze i ta komenda: echo 03f0:02cc:r,03f0:06be:r | sudo tee /sys/module/usbcore/parameters/quirks – potem odłącz odbiornik, odczekaj 5 sekund i podłącz go ponownie.','bad')}
 function hgone(dev){
   if(H?.d!==dev)return;H.close();H=null;$('hbody').hidden=true;$('hcon').hidden=false;$('hh').textContent='Słuchawki HyperX';say('hmsg','Słuchawki zostały odłączone.','bad')}
 const hfail=e=>say('hmsg',openErr(e),'bad');
