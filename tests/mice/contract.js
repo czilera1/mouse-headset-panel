@@ -83,5 +83,5 @@ test('contract symulator: odmawia tego, czego odmówi Chromium',async()=>{
 
 /* Bez wpisu w regule Linux nie wpuści przeglądarki do myszki. Reguła wymienia modele, żeby nie otwierać np. klawiatur tych marek. */
 test('contract: reguła udev zna każdy model',async()=>{
-  const l=(await(await fetch('../udev/70-logitech-hyperx-panel.rules')).text()).split('\n').filter(x=>x&&x[0]!=='#').map(x=>[/idVendor\}=="(\w+)"/.exec(x)[1],/idProduct\}=="([\w|]+)"/.exec(x)?.[1].split('|')]);
+  const l=(await(await fetch('../udev/70-mouse-headset-panel.rules')).text()).split('\n').filter(x=>x&&x[0]!=='#').map(x=>[/idVendor\}=="(\w+)"/.exec(x)[1],/idProduct\}=="([\w|]+)"/.exec(x)?.[1].split('|')]);
   const miss=MICE.flatMap(D=>Object.keys(D.models)).filter(k=>{const[v,p]=k.split(':');return!l.some(([a,b])=>a===v&&(!b||b.includes(p)))});eq(miss,[],'brakuje w udev')});

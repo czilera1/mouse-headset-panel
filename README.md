@@ -7,7 +7,7 @@ Sam rozpoznaje markę i model, a potem pokazuje tylko to, co dana myszka potrafi
 
 ## Uruchomienie
 
-**Bez instalacji: [otwórz panel](https://czilera1.github.io/logitech-hyperx-panel/)** w Chrome, Edge, Brave lub Vivaldi, kliknij „Połącz” i wybierz urządzenie. Następnym razem połączy się samo. Ikona instalacji w pasku adresu dodaje panel jako osobną aplikację, która działa też bez internetu.
+**Bez instalacji: [otwórz panel](https://czilera1.github.io/mouse-headset-panel/)** w Chrome, Edge, Brave lub Vivaldi, kliknij „Połącz” i wybierz urządzenie. Następnym razem połączy się samo. Ikona instalacji w pasku adresu dodaje panel jako osobną aplikację, która działa też bez internetu.
 
 | System | Co zrobić |
 |---|---|
@@ -15,10 +15,10 @@ Sam rozpoznaje markę i model, a potem pokazuje tylko to, co dana myszka potrafi
 | **Linux** | Uruchom jednorazowo komendę poniżej. Dodaje skrót i dostęp do urządzeń USB. |
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/czilera1/logitech-hyperx-panel/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/czilera1/mouse-headset-panel/main/install.sh | sh
 ```
 
-Usuwanie na Linuksie: `sh ~/.local/share/logitech-hyperx-panel/uninstall.sh`
+Usuwanie na Linuksie: `sh ~/.local/share/mouse-headset-panel/uninstall.sh`
 
 ## Funkcje
 
@@ -66,7 +66,7 @@ Panel łączy się z urządzeniami przez **WebHID**, czyli wbudowaną w przeglą
 
 ## English
 
-**A lightweight browser-based control panel for gaming mice of many brands and HyperX headsets.** It detects the brand and model over WebHID and shows only the settings it supports: DPI, polling rate, button mapping, onboard profiles, battery level, mic mute, sidetone and auto power-off. It runs locally and sends nothing to the internet. The interface is in Polish. [Open the panel](https://czilera1.github.io/logitech-hyperx-panel/) in a Chromium-based browser; on Linux, run the command above once to allow USB access.
+**A lightweight browser-based control panel for gaming mice of many brands and HyperX headsets.** It detects the brand and model over WebHID and shows only the settings it supports: DPI, polling rate, button mapping, onboard profiles, battery level, mic mute, sidetone and auto power-off. It runs locally and sends nothing to the internet. The interface is in Polish. [Open the panel](https://czilera1.github.io/mouse-headset-panel/) in a Chromium-based browser; on Linux, run the command above once to allow USB access.
 
 ---
 

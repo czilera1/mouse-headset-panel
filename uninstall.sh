@@ -4,7 +4,7 @@ set -eu
 [ "$(id -u)" -ne 0 ] || { echo "Uruchom bez sudo." >&2; exit 1; }
 
 SRC=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-APPID=logitech-hyperx-panel
+APPID=mouse-headset-panel
 DATA=${XDG_DATA_HOME:-$HOME/.local/share}
 DIR=$DATA/$APPID
 BIN=$HOME/.local/bin
@@ -14,7 +14,7 @@ command -v systemctl >/dev/null && systemctl --user stop "$APPID.service" 2>/dev
 if [ -f "$BIN/$APPID" ] && grep -q "$APPID" "$BIN/$APPID"; then rm -f "$BIN/$APPID"; fi
 DESK=$(xdg-user-dir DESKTOP 2>/dev/null || true)
 for f in "$DATA/applications/$APPID.desktop" ${DESK:+"$DESK/$APPID.desktop"}; do
-  if [ -f "$f" ] && grep -q '^X-Logitech-HyperX-Panel=true' "$f"; then rm -f "$f"; fi
+  if [ -f "$f" ] && grep -q '^X-Mouse-Headset-Panel=true' "$f"; then rm -f "$f"; fi
 done
 # Tylko pliki panelu. Folder znika, jeśli nic innego w nim nie ma.
 rm -f "$DIR/index.html" "$DIR/icon.svg" "$DIR/manifest.webmanifest" "$DIR/sw.js"

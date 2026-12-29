@@ -1,2 +1,2 @@
-{"name":"Panel Logitech i HyperX","short_name":"Logitech i HyperX","lang":"pl","start_url":"./","scope":"./","display":"standalone","background_color":"#141817","theme_color":"#0b6e5a",
+{"name":"Panel myszek i słuchawek","short_name":"Myszki i słuchawki","lang":"pl","start_url":"./","scope":"./","display":"standalone","background_color":"#141817","theme_color":"#0b6e5a",
 "icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}

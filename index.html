@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Panel Logitech i HyperX</title>
+<title>Panel myszek i słuchawek</title>
 <meta name="description" content="Ustawienia myszek różnych marek i słuchawek HyperX w przeglądarce">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <h1>Panel myszek i słuchawek</h1>
 <p id="nohid" class="msg bad" hidden>Ta przeglądarka nie ma dostępu do urządzeń USB. Otwórz stronę w Chrome, Brave, Edge albo innej przeglądarce opartej na Chromium.</p>
 <div id="perm" class="msg" role="alert" hidden><p style="margin:0 0 8px">Linux blokuje dostęp do urządzenia. Wklej to raz do terminala, a potem podłącz odbiornik ponownie:</p>
-<pre id="permcmd">curl -fsSL https://raw.githubusercontent.com/czilera1/logitech-hyperx-panel/main/udev/70-logitech-hyperx-panel.rules | sudo tee /etc/udev/rules.d/70-logitech-hyperx-panel.rules &amp;&amp; sudo udevadm control --reload &amp;&amp; sudo udevadm trigger --subsystem-match=hidraw</pre>
+<pre id="permcmd">curl -fsSL https://raw.githubusercontent.com/czilera1/mouse-headset-panel/main/udev/70-mouse-headset-panel.rules | sudo tee /etc/udev/rules.d/70-mouse-headset-panel.rules &amp;&amp; sudo udevadm control --reload &amp;&amp; sudo udevadm trigger --subsystem-match=hidraw</pre>
 <button id="permcopy">Kopiuj komendę</button></div>
 <div class="cols">
 <section aria-labelledby="mh">

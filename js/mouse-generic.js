@@ -1,6 +1,6 @@
 'use strict';
 /* Panel myszek innych marek niż Logitech. Pokazuje to, co sterownik wpisał w caps (docs/STEROWNIKI.md). */
-const BLIND='Myszka nie podaje obecnej wartości', ISSUES='https://github.com/czilera1/logitech-hyperx-panel/issues/new';
+const BLIND='Myszka nie podaje obecnej wartości', ISSUES='https://github.com/czilera1/mouse-headset-panel/issues/new';
 /* G: {e,state,draft,battery}; e to wpis z listy found: {gen,d,D,model,brand,name,id,drv,backed,agreed} albo {gen,unsup,…} */
 let G=null;
 const gdirty=()=>!!G?.draft&&!same(G.draft,G.state);
